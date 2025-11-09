@@ -1,0 +1,63 @@
+{
+    "basic": {
+        "path": "dataset/MyDriver2.sys",
+        "DeviceName": [
+            "\\\\.\\VulnerableDevice"
+        ],
+        "time": {
+            "ioctl handler": 0,
+            "hunting vulns": 15
+        },
+        "memory": {
+            "ioctl handler": 3204,
+            "hunting vulns": 77216
+        },
+        "unique addr": {
+            "ioctl handler": 71,
+            "hunting vulns": 96
+        },
+        "ioctl handler": "0x140001160",
+        "IoControlCodes": [
+            "0x222000"
+        ]
+    },
+    "vuln": [
+        {
+            "title": "Integer Overflow",
+            "description": "add/lea",
+            "state": "<SimState @ 0x140001220>",
+            "eval": {
+                "IoControlCode": "0x222000",
+                "SystemBuffer": "0x0",
+                "Type3InputBuffer": "0x0",
+                "UserBuffer": "0x0",
+                "InputBufferLength": "0x3fc",
+                "OutputBufferLength": "0x0"
+            },
+            "parameters": {
+                "size": "0xfffffffffffffffc <= InputBufferLength"
+            },
+            "others": {}
+        },
+        {
+            "title": "null pointer dereference - input buffer",
+            "description": "read input buffer",
+            "state": "<SimState @ 0x14000123f>",
+            "eval": {
+                "IoControlCode": "0x222000",
+                "SystemBuffer": "0x0",
+                "Type3InputBuffer": "0x0",
+                "UserBuffer": "0x0",
+                "InputBufferLength": "0x3fc",
+                "OutputBufferLength": "0x0"
+            },
+            "parameters": {},
+            "others": {
+                "read from": "<BV64 SystemBuffer_11_64>"
+            }
+        }
+    ],
+    "error": [
+        "error on state [<SimState @ 0x140001137>]: kill"
+    ]
+}

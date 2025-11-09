@@ -1,0 +1,49 @@
+{
+    "basic": {
+        "path": "dataset/HEVD.sys",
+        "DeviceName": [
+            "\\\\.\\HackSysExtremeVulnerableDriver",
+            "\\\\.\\HEVD.logrevirDelbarenluVemertxEsySkcaH"
+        ],
+        "time": {
+            "ioctl handler": 0,
+            "hunting vulns": 40
+        },
+        "memory": {
+            "ioctl handler": 2692,
+            "hunting vulns": 588612
+        },
+        "unique addr": {
+            "ioctl handler": 89,
+            "hunting vulns": 143
+        },
+        "ioctl handler": "0x140085078",
+        "IoControlCodes": [
+            "0x222027"
+        ]
+    },
+    "vuln": [
+        {
+            "title": "Integer Overflow",
+            "description": "add/lea",
+            "state": "<SimState @ 0x140086c59>",
+            "eval": {
+                "IoControlCode": "0x222027",
+                "SystemBuffer": "0x0",
+                "Type3InputBuffer": "0xffffffffffffffff",
+                "UserBuffer": "0x0",
+                "InputBufferLength": "0x1",
+                "OutputBufferLength": "0x0"
+            },
+            "parameters": {
+                "size": "0xfffffffffffffffc <= InputBufferLength"
+            },
+            "others": {
+                "ProbeForRead": [
+                    "<BV64 Type3InputBuffer_24_64>"
+                ]
+            }
+        }
+    ],
+    "error": []
+}

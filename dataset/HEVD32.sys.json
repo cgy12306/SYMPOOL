@@ -1,0 +1,24 @@
+{
+    "basic": {
+        "path": "dataset/HEVD32.sys",
+        "DeviceName": [
+            "\\\\.\\HackSysExtremeVulnerableDriver",
+            "\\\\.\\HEVD.logrevirDelbarenluVemertxEsySkcaH"
+        ],
+        "time": {
+            "ioctl handler": 0
+        },
+        "memory": {
+            "ioctl handler": 908
+        },
+        "unique addr": {
+            "ioctl handler": 3
+        },
+        "ioctl handler": "0x0"
+    },
+    "vuln": [],
+    "error": [
+        "error on state [<SimState @ 0x4480ef>]: 'SimRegNameView' object has no attribute 'rsp'",
+        "ioctl handler: 0x0, ioctl handler state: None\n"
+    ]
+}
